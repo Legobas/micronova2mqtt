@@ -107,10 +107,14 @@ func setParameter(param parameter, value int) {
 		log.Error().Msgf("%s value %d is lower than minimum (%d)", param.title, value, param.minimum)
 		return
 	}
-	log.Info().Msgf("MQTT command: Set Parameter %s to %d", param.title, value)
 
-	// Send the device parameter to Micronova
-	if err := writeDevice(param.offset, value, param.mask); err != nil {
-		log.Error().Err(err).Msgf("could not set parameter %s", param.title)
+	// only send updated values to Micronova
+	if value != param.value {
+		log.Info().Msgf("MQTT command: Set Parameter %s to %d", param.title, value)
+
+		// Send the device parameter to Micronova
+		if err := writeDevice(param.offset, value, param.mask); err != nil {
+			log.Error().Err(err).Msgf("could not set parameter %s", param.title)
+		}
 	}
 }
