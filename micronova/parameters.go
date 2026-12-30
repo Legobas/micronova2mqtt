@@ -95,7 +95,11 @@ func isActive() bool {
 					state = stateInactive
 					return false
 				} else {
-					state = stateActive
+					if state != stateActive {
+						actions.reset()
+						log.Info().Msg("Power is On")
+						state = stateActive
+					}
 					return true
 				}
 			}
